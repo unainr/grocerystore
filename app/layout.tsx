@@ -6,7 +6,7 @@ import { ClerkProvider } from "@clerk/nextjs";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import QueryProviders from "@/providers/query-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { Toaster } from "@/components/ui/sonner";
+import { Toaster } from "@/components/pebble-toast";
 
 const figtree = Figtree({subsets:['latin'],variable:'--font-sans'});
 
@@ -46,7 +46,7 @@ export default function RootLayout({
                   <QueryProviders>
                     <TooltipProvider>{children}</TooltipProvider>
       
-                    <Toaster />
+                    <Toaster position="bottom-center" />
                   </QueryProviders>
                 </ThemeProvider>
               </body>
