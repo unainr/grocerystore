@@ -19,7 +19,7 @@ export const SignInButtonClerk = () => {
         <UserButton />
         {role === "admin" ? (
           <Button variant={"primary"} className="rounded-none" asChild>
-            <Link href="/admin">Dashboard</Link>
+            <Link href="/dashboard">Dashboard</Link>
           </Button>
         ) : (
           <Button variant={"primary"} className="rounded-none" asChild>

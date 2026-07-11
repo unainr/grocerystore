@@ -6,8 +6,8 @@ export const useCategory = () => {
         queryKey: ["categories"],
         queryFn: async () => {
             const res = await client.api.categories.$get();
-            if (!res.ok) throw new Error("Failed");
-            const [data] = await res.json();
+            if (!res.ok) throw new Error("Failed to fetch categories");
+            const data = await res.json();
             return data;
         }
     })

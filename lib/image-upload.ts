@@ -9,7 +9,7 @@ export const ImageUpload = async (file: File) => {
 		const imageKitRef = await imagekit.files.upload({
 			file: file,
 			fileName: `image-${Date.now()}.png`,
-			folder: "/store-logos",
+			folder: "/products-images",
 		});
 
 		return imageKitRef?.url ?? null;

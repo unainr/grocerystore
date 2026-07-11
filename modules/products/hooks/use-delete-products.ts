@@ -19,5 +19,8 @@ export const useDeleteProducts = (id: string) => {
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: ["products"] });
 		},
+		onError: () => {
+      toast.error("Failed to delete products");
+    },
 	});
 };

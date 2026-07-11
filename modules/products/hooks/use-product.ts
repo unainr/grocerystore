@@ -7,7 +7,7 @@ export const useProduct = () => {
         queryFn: async () => {
             const res = await client.api.products.$get();
             if (!res.ok) throw new Error("Failed");
-            const [data] = await res.json();
+            const data = await res.json();
             return data;
         }
     })
