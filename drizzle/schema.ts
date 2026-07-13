@@ -1,5 +1,6 @@
 // db/schema.ts
-import { pgTable, text, integer, timestamp, boolean, pgEnum, decimal, uuid } from "drizzle-orm/pg-core";
+import { pgTable, text, integer, timestamp, boolean, pgEnum, decimal, uuid,jsonb } from "drizzle-orm/pg-core";
+import { createId } from "@paralleldrive/cuid2";
 
 export const orderStatusEnum = pgEnum("order_status", ["pending", "confirmed", "shipped", "delivered", "cancelled"]);
 export const paymentMethodEnum = pgEnum("payment_method", ["cod", "card"]);
@@ -48,4 +49,48 @@ export const cartItems = pgTable("cart_items", {
   clerkUserId: text("clerk_user_id").notNull(),
   productId: uuid("product_id").references(() => products.id).notNull(),
   quantity: integer("quantity").notNull().default(1),
+});
+
+
+
+// ------------------------------------------- social accounts 
+export const postStatusEnum = pgEnum("post_status", [
+  "draft",
+  "scheduled",
+  "published",
+  "failed",
+]);
+
+export const socialAccounts = pgTable("social_accounts", {
+  id: text("id").primaryKey().$defaultFn(() => createId()),
+  userId: text("user_id").notNull(), // Clerk userId
+  zernioProfileId: text("zernio_profile_id").notNull(),
+  zernioAccountId: text("zernio_account_id").notNull().unique(),
+  platform: text("platform").notNull(), // twitter, linkedin, instagram, etc
+  username: text("username"),
+  avatarUrl: text("avatar_url"),
+  isActive: boolean("is_active").notNull().default(true),
+  connectedAt: timestamp("connected_at").notNull().defaultNow(),
+});
+
+export const posts = pgTable("posts", {
+  id: text("id").primaryKey().$defaultFn(() => createId()),
+  userId: text("user_id").notNull(),
+  zernioPostId: text("zernio_post_id"),
+  content: text("content").notNull(),
+  mediaUrls: jsonb("media_urls").$type<string[]>().default([]),
+  status: postStatusEnum("status").notNull().default("draft"),
+  scheduledFor: timestamp("scheduled_for"),
+  timezone: text("timezone").default("Asia/Karachi"),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+export const postTargets = pgTable("post_targets", {
+  id: text("id").primaryKey().$defaultFn(() => createId()),
+  postId: text("post_id").notNull(),
+  socialAccountId: text("social_account_id").notNull(),
+  platform: text("platform").notNull(),
+  publishStatus: postStatusEnum("publish_status").notNull().default("draft"),
+  errorMessage: text("error_message"),
 });
